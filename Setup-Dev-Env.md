@@ -14,28 +14,26 @@ There are two ways to setup development environment that is compatible with DevH
 
 Each add-on must be in its own directory (named as the add-on ID) and have this structure:
 ```
-/path/to/addons/addOnId
+/path/to/addons/addOnId # git repository root
     |
-    |--repo # git repository root
+    |--js
     |   |
-    |   |--js
-    |   |   └--addOnId
-    |   |       └-- full 
-    |   |           |-- # javascript files (will be minified)
-    |   |           └-- ...
-    |   |
-    |   |--library
-    |   |   └--addOnId 
-    |   |       |-- # PHP scripts
-    |   |       └-- ...
-    |   |
-    |   └--styles
-    |       └--default
-    |           └--addOnId
-    |               |-- # all other assets
-    |               └-- ...
+    |   └--addOnId
+    |       └-- full 
+    |           |-- # javascript files (will be minified)
+    |           └-- ...
     |
-    └--upload # files for distribution will be exported here
+    |--library
+    |   └--addOnId 
+    |       |-- # PHP scripts
+    |       └-- ...
+    |
+    └--styles
+        └--default
+            └--addOnId
+                |-- # all other assets
+                └-- ...
+
 ```
 
 
@@ -64,13 +62,14 @@ DevHelper_Autoloader::getDevHelperInstance()->setupAutoloader($fileDir . '/libra
 ### Setup add-on
 Change directory to `/path/to/addons` and execute `xf-new-addon addOnId /path/to/xenforo`. For new add-on, this command with create the directory structure as described above 👆. Then it will create symlinks for all inner `addOnId` directories:
 
-* `/path/to/addons/addOnId/repo/js/addOnId` -> `/path/to/xenforo/js/addOnId`
-* `/path/to/addons/addOnId/repo/library/addOnId` -> `/path/to/xenforo/library/addOnId`
-* `/path/to/addons/addOnId/repo/styles/default/addOnId` -> `/path/to/xenforo/style/defaults/addOnId`
+* `/path/to/addons/addOnId/js/addOnId` -> `/path/to/xenforo/js/addOnId`
+* `/path/to/addons/addOnId/library/addOnId` -> `/path/to/xenforo/library/addOnId`
+* `/path/to/addons/addOnId/styles/default/addOnId` -> `/path/to/xenforo/style/defaults/addOnId`
 
 Now you can start working on your add-on, any changes you made to the add-on files should be trackable with `git`.
 
 ## Using Docker
+
 ### Setup XenForo
 Change directory to `/path/to/DevHelper` and edit `docker-compose.yml`, look for these lines:
 ```
