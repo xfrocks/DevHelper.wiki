@@ -88,5 +88,8 @@ Uncomment them all and update the paths to match your development environment, s
 
 Afterward, execute `docker-compose up` and go to <http://xenforo.local.xfrocks.com/install> to install XenForo. The default MySQL username, password and database are all `xenforo`.
 
+Other usage:
+ * https://gist.github.com/daohoangson/5c2593532bf55f707b143722385a76db
+
 ### Setup add-on
 For new add-on, just create a new directory inside `/path/to/addons` and start working.
